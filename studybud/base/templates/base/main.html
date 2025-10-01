@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <a href="{% url 'home' %}">LOGO</a>
+        <form action="" method="get">
+            <input type="text" name="q" placeholder="Search Rooms...">
+            <input type="submit" value="Search">
+        </form>
+        <p>Hello {{user}}</p>
+        {% if request.user.is_authenticated %}
+        <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+        <hr>
+    </div>
+    {% if messages %}
+    <div>
+        {% for message in messages %}
+        <div>{{message}}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}
+
+    {% endblock %}
+</body>
+</html>
